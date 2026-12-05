@@ -6,5 +6,18 @@ use Illuminate\Database\Eloquent\Model;
 
 class StockMovement extends Model
 {
-    //
+    public const TYPE_IN = 'in';
+    public const TYPE_OUT = 'out';
+
+    protected $fillable = ['item_id', 'user_id', 'type', 'quantity', 'note'];
+
+    public function item()
+    {
+        return $this->belongsTo(Item::class);
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }
