@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('stock_movements', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('item_id')->constrained()->restrictOnDelete();
+            $table->foreignId('user_id')->constrained()->restrictOnDelete();
+            $table->string('type', 10);
+            $table->unsignedInteger('quantity');
+            $table->string('note', 255)->nullable();
             $table->timestamps();
         });
     }
