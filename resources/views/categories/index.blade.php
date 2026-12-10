@@ -22,6 +22,12 @@
                     <td class="text-end">{{ $category->items_count }}</td>
                     <td>
                         <a href="{{ route('categories.edit', $category) }}" class="btn btn-sm btn-primary">編集</a>
+                        <form method="POST" action="{{ route('categories.destroy', $category) }}" class="d-inline"
+                              onsubmit="return confirm('「{{ $category->name }}」を削除しますか？');">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn btn-sm btn-danger">削除</button>
+                        </form>
                     </td>
                 </tr>
             @endforeach

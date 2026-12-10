@@ -61,11 +61,18 @@ class CategoryController extends Controller
 
         return redirect()->route('categories.index')->with('success', 'カテゴリを更新しました');
     }
+
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Category $category)
     {
-        //
+        if ($category->items()->exists()) {
+            return redirect()->route('categories.index')
+                ->with('error', 'このカテゴリを使っている商品があるため削除できません');
+        }
+
+        $category->delete();
+
+        return redirect()->route('categories.index')->with('success', 'カテゴリを削除しました');
     }
-}
