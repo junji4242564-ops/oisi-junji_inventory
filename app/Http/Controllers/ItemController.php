@@ -35,7 +35,16 @@ class ItemController extends Controller
 
     public function show(Item $item)
     {
-        //
+        $item->load(['category', 'supplier']);
+
+        $movements = $item->stockMovements()
+            ->with('user')
+            ->orderByDesc('created_at')
+            ->orderByDesc('id')
+            ->take(10)
+            ->get();
+
+        return view('items.show', compact('item', 'movements'));
     }
 
     public function edit(Item $item)
