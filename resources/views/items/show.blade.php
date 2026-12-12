@@ -64,7 +64,7 @@
     </div>
 
     <div class="text-end mb-4">
-        <a href="{{ url('/items/' . $item->id . '/movements/create') }}" class="btn btn-primary">入庫・出庫を登録する</a>
+        <a href="{{ route('items.movements.create', $item) }}" class="btn btn-primary">入庫・出庫を登録する</a>
     </div>
 
     <h2 class="h5">この商品の入出庫履歴 <small class="text-muted">（新しい順・最新10件）</small></h2>
