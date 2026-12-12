@@ -6,6 +6,7 @@ use App\Http\Requests\StoreItemRequest;
 use App\Models\Category;
 use App\Models\Item;
 use App\Models\Supplier;
+use App\Http\Requests\UpdateItemRequest;
 
 class ItemController extends Controller
 {
