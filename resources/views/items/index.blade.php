@@ -42,8 +42,14 @@
                             {{ $item->stock }}
                         @endif
                     </td>
-                    <td>
+                                        <td class="text-nowrap">
                         <a href="{{ route('items.show', $item) }}" class="btn btn-sm btn-primary">詳細</a>
+                        <form method="POST" action="{{ route('items.destroy', $item) }}" class="d-inline"
+                              onsubmit="return confirm('「{{ $item->name }}」を本当に削除しますか？');">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn btn-sm btn-danger">削除</button>
+                        </form>
                     </td>
                 </tr>
             @endforeach

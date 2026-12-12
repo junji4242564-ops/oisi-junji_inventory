@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Models\Item;
 use App\Models\Supplier;
 use App\Http\Requests\UpdateItemRequest;
+use Illuminate\Support\Facades\Storage;
 
 class ItemController extends Controller
 {
@@ -60,6 +61,17 @@ class ItemController extends Controller
 
     public function destroy(Item $item)
     {
-        //
+        if ($item->stockMovements()->exists()) {
+            return redirect()->route('items.index')
+                ->with('error', '入出庫履歴があるため削除できません');
+        }
+
+        if ($item->image_path) {
+            Storage::disk('public')->delete($item->image_path);
+        }
+
+        $item->delete();
+
+        return redirect()->route('items.index')->with('success', '商品を削除しました');
     }
 }
