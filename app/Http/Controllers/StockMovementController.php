@@ -10,6 +10,17 @@ use Illuminate\Validation\ValidationException;
 
 class StockMovementController extends Controller
 {
+
+    public function index()
+    {
+        $movements = StockMovement::with(['item', 'user'])
+            ->orderByDesc('created_at')
+            ->orderByDesc('id')
+            ->paginate(20);
+
+        return view('movements.index', compact('movements'));
+    }
+
     public function create(Item $item)
     {
         return view('movements.create', compact('item'));

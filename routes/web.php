@@ -17,4 +17,5 @@ Route::middleware('auth')->group(function () {
     Route::resource('suppliers', SupplierController::class)->except('show');
     Route::get('/items/{item}/movements/create', [StockMovementController::class, 'create'])->name('items.movements.create');
     Route::post('/items/{item}/movements', [StockMovementController::class, 'store'])->name('items.movements.store');
+        Route::get('/movements', [StockMovementController::class, 'index'])->name('movements.index');
 });

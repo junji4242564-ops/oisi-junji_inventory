@@ -16,10 +16,10 @@
                 @auth
                     <ul class="navbar-nav me-auto">
                         <li class="nav-item"><a class="nav-link" href="{{ route('dashboard') }}">ダッシュボード</a></li>
-                        <li class="nav-item"><a class="nav-link" href="{{ url('/items') }}">商品</a></li>
-                        <li class="nav-item"><a class="nav-link" href="{{ url('/movements') }}">入出庫履歴</a></li>
-                        <li class="nav-item"><a class="nav-link" href="{{ url('/categories') }}">カテゴリ</a></li>
-                        <li class="nav-item"><a class="nav-link" href="{{ url('/suppliers') }}">仕入先</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ route('items.index') }}">商品</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ route('movements.index') }}">入出庫履歴</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ route('categories.index') }}">カテゴリ</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ route('suppliers.index') }}">仕入先</a></li>
                     </ul>
 
                     <div class="d-flex align-items-center">
