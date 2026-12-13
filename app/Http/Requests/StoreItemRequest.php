@@ -21,6 +21,7 @@ class StoreItemRequest extends FormRequest
             'price' => ['required', 'integer', 'min:0', 'max:1000000'],
             'reorder_point' => ['required', 'integer', 'min:0', 'max:9999'],
             'description' => ['nullable', 'string', 'max:1000'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png', 'max:2048'],
         ];
     }
 
@@ -34,6 +35,7 @@ class StoreItemRequest extends FormRequest
             'price' => '単価',
             'reorder_point' => '発注点',
             'description' => '説明',
+            'image' => '商品画像',
         ];
     }
 

@@ -3,12 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreItemRequest;
+use App\Http\Requests\UpdateItemRequest;
 use App\Models\Category;
 use App\Models\Item;
 use App\Models\Supplier;
-use App\Http\Requests\UpdateItemRequest;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class ItemController extends Controller
 {
@@ -53,7 +53,13 @@ class ItemController extends Controller
 
     public function store(StoreItemRequest $request)
     {
-        Item::create($request->validated());
+        $data = $request->safe()->except('image');
+
+        if ($request->hasFile('image')) {
+            $data['image_path'] = $request->file('image')->store('items', 'public');
+        }
+
+        Item::create($data);
 
         return redirect()->route('items.index')->with('success', '商品を登録しました');
     }
@@ -74,12 +80,29 @@ class ItemController extends Controller
 
     public function edit(Item $item)
     {
-        //
+        $categories = Category::orderBy('id')->get();
+        $suppliers = Supplier::orderBy('id')->get();
+
+        return view('items.edit', compact('item', 'categories', 'suppliers'));
     }
 
-    public function update(Item $item)
+    public function update(UpdateItemRequest $request, Item $item)
     {
-        //
+        $data = $request->safe()->except('image');
+        $oldImagePath = null;
+
+        if ($request->hasFile('image')) {
+            $oldImagePath = $item->image_path;
+            $data['image_path'] = $request->file('image')->store('items', 'public');
+        }
+
+        $item->update($data);
+
+        if ($oldImagePath) {
+            Storage::disk('public')->delete($oldImagePath);
+        }
+
+        return redirect()->route('items.show', $item)->with('success', '商品を更新しました');
     }
 
     public function destroy(Item $item)

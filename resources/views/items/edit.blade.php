@@ -4,7 +4,7 @@
 <div class="container">
     <h1 class="mb-3">商品編集</h1>
 
-    <form method="POST" action="{{ route('items.update', $item) }}">
+    <form method="POST" action="{{ route('items.update', $item) }}" enctype="multipart/form-data">
         @csrf
         @method('PUT')
 
@@ -75,6 +75,23 @@
             <textarea id="description" name="description" rows="4"
                       class="form-control @error('description') is-invalid @enderror">{{ old('description', $item->description) }}</textarea>
             @error('description')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+            
+        </div>
+
+                <div class="mb-3">
+            <label for="image" class="form-label">商品画像</label>
+            @if ($item->image_path)
+                <div class="mb-2">
+                    <img src="{{ asset('storage/' . $item->image_path) }}" alt="{{ $item->name }}" width="150" class="border">
+                    <div class="form-text">現在の画像（新しい画像を選ぶと置き換わります）</div>
+                </div>
+            @endif
+            <input type="file" id="image" name="image" accept=".jpg,.jpeg,.png"
+                   class="form-control @error('image') is-invalid @enderror">
+            <div class="form-text">jpg・jpeg・png、2MB まで。選ばなければ今の画像のままです。</div>
+            @error('image')
                 <div class="invalid-feedback">{{ $message }}</div>
             @enderror
         </div>

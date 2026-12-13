@@ -4,8 +4,7 @@
 <div class="container">
     <h1 class="mb-3">商品登録</h1>
 
-    <form method="POST" action="{{ route('items.store') }}">
-        @csrf
+    <form method="POST" action="{{ route('items.store') }}" enctype="multipart/form-data">
 
         <div class="mb-3">
             <label for="item_code" class="form-label">商品コード <span class="text-danger">*</span></label>
@@ -78,6 +77,17 @@
             <textarea id="description" name="description" rows="4"
                       class="form-control @error('description') is-invalid @enderror">{{ old('description') }}</textarea>
             @error('description')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+            
+        </div>
+
+                <div class="mb-3">
+            <label for="image" class="form-label">商品画像</label>
+            <input type="file" id="image" name="image" accept=".jpg,.jpeg,.png"
+                   class="form-control @error('image') is-invalid @enderror">
+            <div class="form-text">jpg・jpeg・png、2MB まで</div>
+            @error('image')
                 <div class="invalid-feedback">{{ $message }}</div>
             @enderror
         </div>
