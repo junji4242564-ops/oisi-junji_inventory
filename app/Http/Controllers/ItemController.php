@@ -8,16 +8,39 @@ use App\Models\Item;
 use App\Models\Supplier;
 use App\Http\Requests\UpdateItemRequest;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Http\Request;
 
 class ItemController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $items = Item::with(['category', 'supplier'])
-            ->orderBy('item_code')
-            ->paginate(10);
+        $keyword = $request->input('keyword');
+        $categoryId = $request->input('category_id');
+        $supplierId = $request->input('supplier_id');
+        $lowStock = $request->boolean('low_stock');
 
-        return view('items.index', compact('items'));
+        $items = Item::with(['category', 'supplier'])
+            ->when($keyword, function ($query) use ($keyword) {
+                $escaped = addcslashes($keyword, '%_\\');
+                $query->where('name', 'like', '%' . $escaped . '%');
+            })
+            ->when($categoryId, function ($query) use ($categoryId) {
+                $query->where('category_id', $categoryId);
+            })
+            ->when($supplierId, function ($query) use ($supplierId) {
+                $query->where('supplier_id', $supplierId);
+            })
+            ->when($lowStock, function ($query) {
+                $query->whereColumn('stock', '<=', 'reorder_point');
+            })
+            ->orderBy('item_code')
+            ->paginate(10)
+            ->withQueryString();
+
+        $categories = Category::orderBy('id')->get();
+        $suppliers = Supplier::orderBy('id')->get();
+
+        return view('items.index', compact('items', 'categories', 'suppliers'));
     }
 
     public function create()
