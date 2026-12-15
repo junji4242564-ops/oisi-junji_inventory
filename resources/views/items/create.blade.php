@@ -79,7 +79,7 @@
             @error('description')
                 <div class="invalid-feedback">{{ $message }}</div>
             @enderror
-            
+
         </div>
 
                 <div class="mb-3">
@@ -95,7 +95,7 @@
         <p class="text-muted small">※ 在庫数は 0 で登録されます。在庫は入出庫で増減します。</p>
 
         <button type="submit" class="btn btn-primary">登録する</button>
-        <a href="{{ route('items.index') }}" class="btn btn-secondary">戻る</a>
+        <a href="{{ route('items.index') }}" class="btn btn-secondary">キャンセル</a>
     </form>
 </div>
 @endsection

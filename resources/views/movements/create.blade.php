@@ -54,7 +54,7 @@
         <p class="text-muted small">※ 日時は登録した時刻が自動で記録されます。担当者はログイン中のユーザーです。</p>
 
         <button type="submit" class="btn btn-primary">登録する</button>
-        <a href="{{ route('items.show', $item) }}" class="btn btn-secondary">戻る</a>
+        <a href="{{ route('items.show', $item) }}" class="btn btn-secondary">キャンセル</a>
     </form>
 </div>
 @endsection
