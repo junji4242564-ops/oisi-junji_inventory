@@ -1,58 +1,94 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 在庫管理システム
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+商品の在庫を管理する Web アプリケーションです。
+入庫・出庫を登録すると在庫数が自動で増減し、履歴が残ります。
+在庫数が発注点以下になった商品は「在庫アラート」としてダッシュボードに表示されます。
 
-## About Laravel
+## 使用技術
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Laravel 13
+- PHP 8.5
+- MySQL 8.4
+- Laravel Sail（Docker）
+- Laravel UI（Bootstrap 5）
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 環境構築の手順
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+前提：Docker Desktop と WSL2（Ubuntu）がインストールされていること。
+以下のコマンドは、すべて Ubuntu のターミナルで実行します。
 
 ```bash
-composer require laravel/boost --dev
+# 1. リポジトリをクローン
+git clone https://github.com/junji4242564-ops/oisi-junji_inventory.git
+cd oisi-junji_inventory
 
-php artisan boost:install
+# 2. .env を作成
+cp .env.example .env
+
+# 3. Composer のパッケージをインストール（Sail を使う前なので Docker で実行）
+docker run --rm \
+    -u "$(id -u):$(id -g)" \
+    -v "$(pwd):/var/www/html" \
+    -w /var/www/html \
+    laravelsail/php84-composer:latest \
+    composer install --ignore-platform-reqs
+
+# 4. コンテナを起動
+./vendor/bin/sail up -d
+
+# 5. アプリケーションキーを作成
+./vendor/bin/sail artisan key:generate
+
+# 6. テーブルの作成と初期データの登録
+./vendor/bin/sail artisan migrate --seed
+
+# 7. 商品画像を表示できるようにする
+./vendor/bin/sail artisan storage:link
+
+# 8. CSS・JavaScript をビルド
+./vendor/bin/sail npm install
+./vendor/bin/sail npm run build
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+起動後、ブラウザで次の URL を開きます。
 
-## Contributing
+| 画面 | URL |
+|---|---|
+| アプリケーション | http://localhost |
+| phpMyAdmin | http://localhost:8080（ユーザー名：sail／パスワード：password） |
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## テスト用アカウント
 
-## Code of Conduct
+| 名前 | メールアドレス | パスワード |
+|---|---|---|
+| 山田太郎 | yamada@example.com | password |
+| 佐藤花子 | sato@example.com | password |
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## 実装した機能
 
-## Security Vulnerabilities
+仕様書の機能はすべて実装しました。
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+| 機能 | 内容 |
+|---|---|
+| ログイン・ユーザー登録 | Laravel UI を使用。ログインしていないと各画面に入れない |
+| ダッシュボード | 在庫アラート（API から fetch で取得、「最新の情報に更新」ボタン付き）、最近の入出庫 5 件 |
+| 商品管理 | 一覧（10 件ずつ・在庫アラート行の強調）、詳細（入出庫の最新 10 件）、登録、編集（商品コードは変更不可）、削除 |
+| 商品の検索 | 商品名（部分一致）・カテゴリ・仕入先・在庫が少ない商品のみ。組み合わせ可、ページ移動後も条件を保持 |
+| 商品画像 | jpg・jpeg・png（2MB まで）。編集で置き換えると古い画像を削除、商品削除時も画像を削除 |
+| 入出庫登録 | 入庫・出庫で在庫数を増減。在庫を超える出庫は不可 |
+| 入出庫履歴 | 新しい順・20 件ずつ。編集・削除はできない |
+| カテゴリ・仕入先管理 | 一覧（商品数を表示）、登録、編集、削除（商品が紐づいている場合は削除不可） |
+| 在庫一覧 API | `GET /api/items`。`low_stock=1` で在庫アラートの商品のみ、在庫数の少ない順 |
 
-## License
+### 業務ルールの対応
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- 在庫数は登録・編集画面では変更できず、入出庫でのみ増減する（R01〜R03）
+- 在庫数より多い出庫はエラーにする（R04）
+- 入出庫の担当者はログイン中のユーザーを記録する（R05）
+- 在庫数の更新と履歴の登録はトランザクションでまとめ、商品の行をロックして同時出庫でも在庫がマイナスにならないようにした（R10・R11）
+- 処理は `app/Services/StockMovementService.php` にまとめた
+
+■ 工夫したところ・苦労したところ
+1. 初期データの在庫数と入出庫履歴を一致させた
+Seeder で商品の在庫数を直接決めると、「入庫の合計 − 出庫の合計 ＝ 在庫数」が合わなくなるおそれがありました。
+そこで、商品は在庫 0 で登録し、入出庫履歴を作ったあとに、履歴の合計から在庫数を計算して保存するようにしました。
