@@ -50,5 +50,6 @@
     <footer class="bg-light text-center text-muted small py-3">
         © 2026 在庫管理システム
     </footer>
+    @stack('scripts')
 </body>
 </html>
