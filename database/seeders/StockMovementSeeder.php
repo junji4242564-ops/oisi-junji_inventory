@@ -14,7 +14,7 @@ class StockMovementSeeder extends Seeder
      */
     public function run(): void
     {
-         $userIds = User::orderBy('id')->pluck('id');
+        $userIds = User::orderBy('id')->pluck('id');
 
         // 商品コード => [入庫数, 出庫数（なしは null）]
         $movements = [
@@ -40,7 +40,7 @@ class StockMovementSeeder extends Seeder
             'ITM-0020' => [10, 4],
         ];
 
-          foreach ($movements as $itemCode => [$inQuantity, $outQuantity]) {
+        foreach ($movements as $itemCode => [$inQuantity, $outQuantity]) {
             $item = Item::where('item_code', $itemCode)->firstOrFail();
 
             $this->createMovement($item, $userIds[0], StockMovement::TYPE_IN, $inQuantity, '初期入庫', now()->subDays(10));
@@ -56,10 +56,10 @@ class StockMovementSeeder extends Seeder
             $item->stock = $inTotal - $outTotal;
             $item->save();
 
+        }
     }
-}
 
-private function createMovement(Item $item, int $userId, string $type, int $quantity, ?string $note, $date): void
+    private function createMovement(Item $item, int $userId, string $type, int $quantity, ?string $note, $date): void
     {
         $movement = new StockMovement([
             'item_id' => $item->id,

@@ -6,9 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class Item extends Model
 {
-    protected $fillable = ['item_code','name','category_id','supplier_id','price','reorder_point','description','image_path'];
+    protected $fillable = ['item_code', 'name', 'category_id', 'supplier_id', 'price', 'reorder_point', 'description', 'image_path'];
 
-    public function  category()
+    public function category()
     {
         return $this->belongsTo(Category::class);
     }
@@ -28,5 +28,3 @@ class Item extends Model
         return $this->stock <= $this->reorder_point;
     }
 }
-
-

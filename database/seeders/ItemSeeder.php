@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Models\Item;
 use App\Models\Supplier;
 use Illuminate\Database\Seeder;
+
 class ItemSeeder extends Seeder
 {
     /**
@@ -16,7 +17,7 @@ class ItemSeeder extends Seeder
         $categories = Category::pluck('id', 'name');
         $suppliers = Supplier::pluck('id', 'name');
 
-        //[商品名, カテゴリ, 仕入先, 単価, 発注点]
+        // [商品名, カテゴリ, 仕入先, 単価, 発注点]
         $items = [
             ['ボールペン(黒)', '文房具', '東京文具商事', 120, 10],
             ['ボールペン(赤)', '文房具', '東京文具商事', 120, 10],

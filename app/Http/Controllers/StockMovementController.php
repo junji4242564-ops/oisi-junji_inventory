@@ -10,7 +10,6 @@ use Illuminate\Validation\ValidationException;
 
 class StockMovementController extends Controller
 {
-
     public function index()
     {
         $movements = StockMovement::with(['item', 'user'])

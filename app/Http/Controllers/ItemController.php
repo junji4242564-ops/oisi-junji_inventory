@@ -22,7 +22,7 @@ class ItemController extends Controller
         $items = Item::with(['category', 'supplier'])
             ->when($keyword, function ($query) use ($keyword) {
                 $escaped = addcslashes($keyword, '%_\\');
-                $query->where('name', 'like', '%' . $escaped . '%');
+                $query->where('name', 'like', '%'.$escaped.'%');
             })
             ->when($categoryId, function ($query) use ($categoryId) {
                 $query->where('category_id', $categoryId);
