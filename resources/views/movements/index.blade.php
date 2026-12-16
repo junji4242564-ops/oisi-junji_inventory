@@ -30,10 +30,12 @@
                                 <span class="badge bg-danger">出庫</span>
                             @endif
                         </td>
+
+                        <td>{{ $movement->item->item_code }}</td>
                         <td>
-                            <a href="{{ route('items.show', $movement->item) }}">{{ $movement->item->item_code }}</a>
+                            <a href="{{ route('items.show', $movement->item) }}">{{ $movement->item->name }}</a>
                         </td>
-                        <td>{{ $movement->item->name }}</td>
+                        
                         <td class="text-end">{{ $movement->quantity }}</td>
                         <td>{{ $movement->user->name }}</td>
                         <td>{{ $movement->note }}</td>

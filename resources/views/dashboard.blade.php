@@ -5,7 +5,7 @@
     <h1 class="mb-4">ダッシュボード</h1>
 
     {{-- 在庫アラート（APIからfetchで取得して表示する） --}}
-    <div class="card mb-4" id="low-stock-alert" data-api-url="{{ route('api.items.index', ['low_stock' => 1]) }}">
+    <div class="card mb-4" id="low-stock-alert" data-api-url="{{ route('api.items.index', ['low_stock' => 1]) }}" data-item-base-url="{{ url('/items') }}">
         <div class="card-header d-flex justify-content-between align-items-center">
             <span class="fw-bold">在庫アラート</span>
             <button type="button" id="refresh-low-stock" class="btn btn-sm btn-outline-primary">最新の情報に更新</button>

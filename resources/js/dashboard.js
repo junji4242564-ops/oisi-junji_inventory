@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const apiUrl = container.dataset.apiUrl;
+    const itemBaseUrl = container.dataset.itemBaseUrl;
     const button = document.getElementById('refresh-low-stock');
     const message = document.getElementById('low-stock-message');
     const table = container.querySelector('table');
@@ -30,10 +31,17 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        items.forEach((item) => {
+              items.forEach((item) => {
             const tr = document.createElement('tr');
             tr.appendChild(createCell(item.item_code));
-            tr.appendChild(createCell(item.name));
+
+            const nameCell = document.createElement('td');
+            const link = document.createElement('a');
+            link.href = `${itemBaseUrl}/${item.id}`;
+            link.textContent = item.name;
+            nameCell.appendChild(link);
+            tr.appendChild(nameCell);
+
             tr.appendChild(createCell(item.category));
             tr.appendChild(createCell(item.stock, 'text-end text-danger fw-bold'));
             tr.appendChild(createCell(item.reorder_point, 'text-end'));
