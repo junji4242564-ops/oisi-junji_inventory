@@ -10,6 +10,7 @@ return [
     'exists' => '選択された:attributeは存在しません。',
     'in' => '選択された:attributeは正しくありません。',
     'regex' => ':attributeの形式が正しくありません。',
+    'confirmed' => ':attributeが確認用と一致しません。',
     'image' => ':attributeには画像ファイルを指定してください。',
     'mimes' => ':attributeには:values形式のファイルを指定してください。',
     'uploaded' => ':attributeのアップロードに失敗しました。',
@@ -24,5 +25,9 @@ return [
         'string' => ':attributeは:min文字以上で入力してください。',
     ],
 
-    'attributes' => [],
+        'attributes' => [
+        'name' => '名前',
+        'email' => 'メールアドレス',
+        'password' => 'パスワード',
+    ],
 ];
