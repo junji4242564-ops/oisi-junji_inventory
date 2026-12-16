@@ -57,7 +57,7 @@
                 </tr>
                 <tr>
                     <th>説明</th>
-                    <td>{!! nl2br(e($item->description)) !!}</td>
+                    <td style="white-space: pre-line;">{{ $item->description }}</td>
                 </tr>
             </table>
         </div>
